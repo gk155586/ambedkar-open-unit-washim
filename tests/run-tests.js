@@ -2,7 +2,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { createAppServer } = require('../server');
+const { createAppServer } = require('../scripts/local-server');
 const { verifyCredentials } = require('../lib/auth');
 
 function extractCookie(setCookieHeaders) {

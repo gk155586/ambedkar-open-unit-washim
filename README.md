@@ -18,7 +18,7 @@ Member registration portal and separated, authenticated management portal design
 | `api/admin/applications.js` | Protected `GET`, `PATCH`, and `DELETE` endpoints for managing applications |
 | `lib/db.js`, `schema.sql` | PostgreSQL (`pg`) storage + automatic `applications` table creation + local JSON fallback |
 | `lib/auth.js`, `lib/http.js` | Password hashing/verification (`scrypt` + `timingSafeEqual`), rate limiting, and JSON HTTP helpers |
-| `server.js` | Local Node HTTP server mirroring Vercel routing for development & testing |
+| `scripts/local-server.js` | Local Node HTTP server mirroring Vercel routing for development & testing |
 | `vercel.json` | Vercel config (`public/` static output, `/unit-console-84wsm` rewrite, security headers) |
 | `tests/run-tests.js` | Automated end-to-end test suite (`npm test`) |
 

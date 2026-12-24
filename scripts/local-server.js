@@ -1,18 +1,23 @@
+/**
+ * Local Development HTTP Server (not used on Vercel production).
+ * Kept in scripts/ so Vercel does not treat it as a root backend entrypoint.
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { loadDotEnvOnce, sendJson } = require('./lib/http');
+const { loadDotEnvOnce, sendJson } = require('../lib/http');
 
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const ROOT_DIR = path.join(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const PORTAL_ROUTE = '/unit-console-84wsm';
 
 const API_ROUTES = {
-  '/api/health': require('./api/health'),
-  '/api/applications': require('./api/applications'),
-  '/api/admin/login': require('./api/admin/login'),
-  '/api/admin/logout': require('./api/admin/logout'),
-  '/api/admin/session': require('./api/admin/session'),
-  '/api/admin/applications': require('./api/admin/applications')
+  '/api/health': require('../api/health'),
+  '/api/applications': require('../api/applications'),
+  '/api/admin/login': require('../api/admin/login'),
+  '/api/admin/logout': require('../api/admin/logout'),
+  '/api/admin/session': require('../api/admin/session'),
+  '/api/admin/applications': require('../api/admin/applications')
 };
 
 const MIME_TYPES = {
